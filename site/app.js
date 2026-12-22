@@ -301,7 +301,9 @@ function renderPools() {
   // Share of lanes surely free (0..1), so a 6-lane pool that is completely
   // free ranks with a 20-lane pool that is completely free.
   // Pools that only report taken lanes: all free = 1, 1 taken = 1/2, 2 taken = 1/3.
+  // (No free lanes = 0 explicitly: 0 / unknown total would be NaN and break sorting.)
   const score = r => r.at.kind !== "free" ? -1
+    : !hasFree(r.at.iv) ? 0
     : r.at.iv.busy != null ? 1 / (1 + r.at.iv.busy)
     : r.at.iv.free_min / capacity(r.pool, r.at.iv);
   const open = r => (r.at.kind === "free" && hasFree(r.at.iv) ? 1 : 0);
