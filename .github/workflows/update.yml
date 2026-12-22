@@ -1,0 +1,113 @@
+# Twice a day: run the scrapers, save new data, publish the site.
+#
+# Job "update"  – tests, then each scraper on its own (one broken pool must
+#                 not stop the others; it keeps its last good data), commit
+#                 site/data/ if it changed, pack site/ for GitHub Pages.
+#                 If any scraper failed, the job ends red AFTER packing, so
+#                 the site is still published and GitHub emails the owner.
+# Job "deploy"  – publish the packed site/ to GitHub Pages.
+
+name: Update data and publish
+
+on:
+  schedule:
+    # GitHub uses UTC only: 04:30 / 11:30 UTC = 05:30 / 12:30 in Polish
+    # winter time, 06:30 / 13:30 in summer. Runs may start a few minutes late.
+    - cron: "30 4 * * *"
+    - cron: "30 11 * * *"
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+# Never two runs at once (they would fight over the data commit).
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+# Default: read-only. Each job asks only for what it needs.
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write       # to commit the new data
+    outputs:
+      packed: ${{ steps.pack.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Scrape Gliwice Olimpijczyk
+        id: gliwice
+        continue-on-error: true
+        run: python scrapers/gliwice_olimpijczyk.py
+
+      - name: Scrape Katowice (Brynów, Burowiec, Zadole)
+        id: katowice
+        continue-on-error: true
+        run: python scrapers/katowice_wodociagi.py
+
+      - name: Scrape Tarnowskie Góry
+        id: tg
+        continue-on-error: true
+        run: python scrapers/tarnowskie_gory.py
+
+      - name: Scrape Zabrze Kopernik
+        id: zabrze
+        continue-on-error: true
+        run: python scrapers/zabrze_kopernik.py
+
+      - name: Commit new data
+        run: |
+          git add site/data
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update lane data $(TZ=Europe/Warsaw date '+%Y-%m-%d %H:%M')"
+          # Someone may have pushed code meanwhile: put our commit on top.
+          git pull --rebase --quiet
+          git push
+
+      - name: Pack site for GitHub Pages
+        id: pack
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Report failed scrapers
+        if: >-
+          steps.gliwice.outcome == 'failure' || steps.katowice.outcome == 'failure' ||
+          steps.tg.outcome == 'failure' || steps.zabrze.outcome == 'failure'
+        run: |
+          echo "::error::Scraper outcomes: gliwice=${{ steps.gliwice.outcome }} katowice=${{ steps.katowice.outcome }} tarnowskie-gory=${{ steps.tg.outcome }} zabrze=${{ steps.zabrze.outcome }}. Their pools keep the last good data."
+          exit 1
+
+  deploy:
+    needs: update
+    # Publish even when a scraper failed, as long as the site was packed.
+    if: ${{ !cancelled() && needs.update.outputs.packed == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write          # to publish
+      id-token: write       # proves to Pages that this run is from this repo
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
