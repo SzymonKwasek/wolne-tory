@@ -34,7 +34,9 @@ SLOT_MINUTES = 15
 DATA_DIR = Path(__file__).resolve().parent.parent / "site" / "data"
 
 # Fields that must be equal for two neighbouring slots to merge.
-MERGE_KEYS = ("status", "free_min", "free_max", "lanes", "length_m", "mix")
+# "busy" = lanes taken, for pools that publish only that and not their total
+# lane count (Delfin); such intervals have no free_min/free_max.
+MERGE_KEYS = ("status", "free_min", "free_max", "busy", "lanes", "length_m", "mix")
 
 
 def fetch(url: str, timeout: int = 30) -> bytes:
@@ -187,8 +189,13 @@ def print_summary(path: Path) -> None:
         extra = f" ({d['holiday']})" if d.get("holiday") else ""
         open_iv = [i for i in d["intervals"] if i["status"] == "open"]
         if open_iv:
+            counted = [i for i in open_iv if "free_min" in i]
+            busy = sorted({i["busy"] for i in open_iv if "busy" in i})
+            counts = (f"free {min(i['free_min'] for i in counted)}-{max(i['free_max'] for i in counted)}"
+                      if counted else "")
+            if busy:
+                counts += f"{', ' if counts else ''}busy {busy}"
             print(f"  {d['date']}: open {open_iv[0]['from']}-{open_iv[-1]['to']}, "
-                  f"{len(d['intervals'])} ranges, free {min(i['free_min'] for i in open_iv)}"
-                  f"-{max(i['free_max'] for i in open_iv)}{extra}")
+                  f"{len(d['intervals'])} ranges, {counts}{extra}")
         else:
             print(f"  {d['date']}: {d['status']}{extra}")

@@ -7,7 +7,7 @@
 //    with the header "X-From-Cache: 1" so the page can say "offline data".
 // Fresh data matters more than speed here, which is why it is not cache-first.
 
-const CACHE = "wolne-tory-v1";   // bump the number when the file list changes
+const CACHE = "wolne-tory-v2";   // bump the number when the file list changes
 const NETWORK_TIMEOUT_MS = 5000;
 
 // The page itself, so it opens offline even before any data was fetched.

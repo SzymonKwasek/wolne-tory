@@ -44,6 +44,14 @@
           <button type="button" id="locate" class="link-button">Użyj mojej lokalizacji</button>
         </div>
         <p id="origin" class="small muted" role="status">Odległości od centrum Gliwic.</p>
+        <details class="filter">
+          <summary>Baseny <span id="filter-count" class="muted"></span></summary>
+          <div id="pool-list" class="pool-list"></div>
+          <p class="filter-actions">
+            <button type="button" id="show-all" class="link-button">Pokaż wszystkie</button>
+            <button type="button" id="hide-all" class="link-button">Ukryj wszystkie</button>
+          </p>
+        </details>
       </section>
 
       <p id="status" class="muted small" role="status">Ładowanie danych…</p>

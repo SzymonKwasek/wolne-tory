@@ -26,7 +26,8 @@ because their template says nothing about holidays.
 
 | Pool | Source | Kind |
 |---|---|---|
-| Olimpijczyk, Gliwice | weekly PDF | dated |
+| Olimpijczyk, Neptun, Gliwice | weekly PDF | dated |
+| Delfin, Gliwice | standing PDF (lanes taken) | weekly template |
 | Brynów, Burowiec, Zadole, Katowice | HTML booking list | weekly template |
 | Park Wodny, Tarnowskie Góry | booking system | dated |
 | Aquarius Kopernik, Zabrze | HTML timetable | weekly template |
@@ -42,7 +43,7 @@ python3 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt
 
 # update the data (each scraper can also be run on its own)
-for s in gliwice_olimpijczyk katowice_wodociagi tarnowskie_gory zabrze_kopernik; do
+for s in gliwice_olimpijczyk gliwice_neptun gliwice_delfin katowice_wodociagi tarnowskie_gory zabrze_kopernik; do
   ./.venv/bin/python scrapers/$s.py
 done
 

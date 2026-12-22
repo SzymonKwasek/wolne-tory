@@ -17,12 +17,16 @@ const state = {
   minutes: null,      // 0..1439
   now: true,          // "Teraz" selected: follow the clock
   sort: "free",       // "free" | "distance"
+  hidden: new Set(),  // ids of pools the user chose not to see
   // Where distances are measured from. Your position never leaves the
   // browser: it is only used in distanceKm() below.
   origin: { ...GLIWICE, mine: false },
 };
 
 const LOCATION_KEY = "wolne-tory:use-location";  // remembers "yes", never the position
+// Remembers the HIDDEN pools (not the shown ones), so pools added to the site
+// later show up without anyone having to tick them.
+const HIDDEN_KEY = "wolne-tory:hidden-pools";
 
 // ---------- time helpers -----------------------------------------------------
 
@@ -139,6 +143,19 @@ async function restoreLocation() {
   } catch { /* some browsers can't query this permission: just skip */ }
 }
 
+// ---------- lane counts ------------------------------------------------------
+// Most pools give free lanes (free_min..free_max). Delfin gives only lanes
+// TAKEN ("busy") and never its total, so those intervals have no free counts.
+
+const hasFree = iv => iv.status === "open" && (iv.busy != null || iv.free_max > 0);
+const sameCount = (a, b) => a.free_min === b.free_min && a.free_max === b.free_max && a.busy === b.busy;
+
+function busyText(n) {
+  if (n === 0) return "wszystkie wolne";
+  if (n === 1) return "1 tor zajęty";
+  return n <= 4 ? `${n} tory zajęte` : `${n} torów zajętych`;
+}
+
 // What does this pool look like at (date, minutes)?
 // Returns {kind: "free"|"closed"|"unknown"|"nodata", ...details}.
 function poolAt(pool, date, minutes) {
@@ -155,9 +172,9 @@ function poolAt(pool, date, minutes) {
 
   if (!iv || iv.status === "closed") {
     // When does it open (with free lanes) later that day?
-    const next = ivs.find(x => toMin(x.from) > minutes && x.status === "open" && x.free_max > 0);
+    const next = ivs.find(x => toMin(x.from) > minutes && hasFree(x));
     if (next) return { kind: "closed", text: `wolne tory od ${next.from}` };
-    const opensAtAll = ivs.some(x => x.status === "open" && x.free_max > 0);
+    const opensAtAll = ivs.some(hasFree);
     const isToday = date === polandNow().date;
     return { kind: "closed", text: !opensAtAll ? (isToday ? "dziś zamknięte" : "tego dnia zamknięte")
                                                : (isToday ? "dziś już zamknięte" : "o tej porze już zamknięte") };
@@ -167,8 +184,8 @@ function poolAt(pool, date, minutes) {
   let next = null;
   for (const x of ivs.slice(i + 1)) {
     if (x.status === "closed") { next = `od ${x.from} zamknięte`; break; }
-    if (x.free_min !== iv.free_min || x.free_max !== iv.free_max) {
-      next = `do ${x.from}, potem ${countText(pool, x)}`;
+    if (!sameCount(x, iv)) {
+      next = `do ${x.from}, potem ${hasFree(x) ? countText(pool, x) : "brak wolnych"}`;
       break;
     }
   }
@@ -178,6 +195,7 @@ function poolAt(pool, date, minutes) {
 
 // "3 z 6", "3–5 z 6" or "13 × 25 m" (when lanes are not the pool's usual length).
 function countText(pool, iv) {
+  if (iv.busy != null) return busyText(iv.busy);
   const n = iv.free_min === iv.free_max ? `${iv.free_min}` : `${iv.free_min}–${iv.free_max}`;
   if (iv.mix) return iv.mix;
   if (iv.length_m && iv.length_m !== pool.lane_length_m) return `${n} × ${iv.length_m} m`;
@@ -196,6 +214,8 @@ function capacity(pool, iv) {
 
 // Colour level for an open interval: share of lanes that are surely free.
 function level(pool, iv) {
+  // Taken lanes, total unknown: only "all free" is surely plenty.
+  if (iv.busy != null) return iv.busy === 0 ? "good" : "some";
   const share = iv.free_min / capacity(pool, iv);
   if (iv.free_max === 0) return "none";
   return share <= 1 / 3 ? "some" : "good";
@@ -273,11 +293,18 @@ function renderPools() {
   const list = document.getElementById("pools");
   list.replaceChildren();
 
-  const rows = state.pools.map(p => ({ pool: p, at: poolAt(p, state.date, state.minutes) }));
+  const shown = state.pools.filter(p => !state.hidden.has(p.id));
+  const rows = shown.map(p => ({ pool: p, at: poolAt(p, state.date, state.minutes) }));
+  if (!shown.length) {
+    list.append(el("li", "muted small", "Wszystkie baseny są ukryte – wybierz je w „Baseny” powyżej."));
+  }
   // Share of lanes surely free (0..1), so a 6-lane pool that is completely
   // free ranks with a 20-lane pool that is completely free.
-  const score = r => r.at.kind === "free" ? r.at.iv.free_min / capacity(r.pool, r.at.iv) : -1;
-  const open = r => (r.at.kind === "free" && r.at.iv.free_max > 0 ? 1 : 0);
+  // Pools that only report taken lanes: all free = 1, 1 taken = 1/2, 2 taken = 1/3.
+  const score = r => r.at.kind !== "free" ? -1
+    : r.at.iv.busy != null ? 1 / (1 + r.at.iv.busy)
+    : r.at.iv.free_min / capacity(r.pool, r.at.iv);
+  const open = r => (r.at.kind === "free" && hasFree(r.at.iv) ? 1 : 0);
   if (state.sort === "distance") {
     // Pools with free lanes first, nearest first within each group.
     rows.sort((a, b) => open(b) - open(a) || a.pool.km - b.pool.km);
@@ -322,6 +349,55 @@ function renderPools() {
   }
 }
 
+// ---------- choosing pools ---------------------------------------------------
+
+function loadHidden() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]");
+    state.hidden = new Set(Array.isArray(ids) ? ids : []);
+  } catch { state.hidden = new Set(); }
+}
+
+function saveHidden() {
+  if (state.hidden.size) localStorage.setItem(HIDDEN_KEY, JSON.stringify([...state.hidden]));
+  else localStorage.removeItem(HIDDEN_KEY);
+}
+
+// The "Baseny (6 z 8)" fold-out: one checkbox per pool, by city then name.
+function renderFilter() {
+  const box = document.getElementById("pool-list");
+  box.replaceChildren();
+  const pools = [...state.pools].sort((a, b) =>
+    a.city.localeCompare(b.city, "pl") || a.name.localeCompare(b.name, "pl"));
+  for (const p of pools) {
+    const label = el("label", "pool-check");
+    const box2 = document.createElement("input");
+    box2.type = "checkbox";
+    box2.checked = !state.hidden.has(p.id);
+    box2.addEventListener("change", () => {
+      if (box2.checked) state.hidden.delete(p.id); else state.hidden.add(p.id);
+      saveHidden();
+      renderFilterCount();
+      update();
+    });
+    label.append(box2, el("span", null, p.name), el("span", "muted", ` · ${p.city}`));
+    box.append(label);
+  }
+  renderFilterCount();
+}
+
+function renderFilterCount() {
+  const known = state.pools.filter(p => !state.hidden.has(p.id)).length;
+  document.getElementById("filter-count").textContent = `${known} z ${state.pools.length}`;
+}
+
+function setAll(visible) {
+  state.hidden = visible ? new Set() : new Set(state.pools.map(p => p.id));
+  saveHidden();
+  renderFilter();
+  update();
+}
+
 // ---------- pool details -----------------------------------------------------
 
 // Short text for one interval: "06:00–12:00 · 6 z 6" or "20:00–22:00 · zamknięte".
@@ -344,7 +420,8 @@ function renderDetail(pool) {
   box.append(el("h2", "detail-name", pool.name));
   const from = state.origin.mine ? "od Ciebie" : "od centrum Gliwic";
   box.append(el("p", "pool-sub", `${pool.address}, ${pool.city} · ${Math.round(pool.km)} km ${from}`));
-  const lanesInfo = `${pool.total_lanes} torów × ${pool.lane_length_m} m`;
+  const lanesInfo = pool.total_lanes ? `${pool.total_lanes} torów × ${pool.lane_length_m} m`
+                                     : `Tory ${pool.lane_length_m} m`;
   box.append(el("p", "pool-sub", pool.notes ? `${lanesInfo}. ${pool.notes}` : lanesInfo));
 
   const links = el("p", "links");
@@ -455,6 +532,12 @@ async function main() {
   try {
     state.pools = await loadAll();
     status.textContent = "";
+    loadHidden();
+    // Forget hidden ids of pools that no longer exist.
+    state.hidden = new Set([...state.hidden].filter(id => state.pools.some(p => p.id === id)));
+    renderFilter();
+    document.getElementById("show-all").addEventListener("click", () => setAll(true));
+    document.getElementById("hide-all").addEventListener("click", () => setAll(false));
     renderFreshness();
     window.addEventListener("hashchange", route);
     for (const b of document.querySelectorAll("[data-sort]")) {

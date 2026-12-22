@@ -16,6 +16,10 @@ on:
     - cron: "30 4 * * *"
     - cron: "30 11 * * *"
   workflow_dispatch:        # "Run workflow" button in the Actions tab
+  # Code changes go live at once. The bot's own data commits do not start
+  # this again (pushes made with the workflow's GITHUB_TOKEN never do).
+  push:
+    branches: [main]
 
 # Never two runs at once (they would fight over the data commit).
 concurrency:
@@ -52,6 +56,16 @@ jobs:
         id: gliwice
         continue-on-error: true
         run: python scrapers/gliwice_olimpijczyk.py
+
+      - name: Scrape Gliwice Neptun
+        id: neptun
+        continue-on-error: true
+        run: python scrapers/gliwice_neptun.py
+
+      - name: Scrape Gliwice Delfin
+        id: delfin
+        continue-on-error: true
+        run: python scrapers/gliwice_delfin.py
 
       - name: Scrape Katowice (Brynów, Burowiec, Zadole)
         id: katowice
@@ -90,10 +104,11 @@ jobs:
 
       - name: Report failed scrapers
         if: >-
-          steps.gliwice.outcome == 'failure' || steps.katowice.outcome == 'failure' ||
+          steps.gliwice.outcome == 'failure' || steps.neptun.outcome == 'failure' ||
+          steps.delfin.outcome == 'failure' || steps.katowice.outcome == 'failure' ||
           steps.tg.outcome == 'failure' || steps.zabrze.outcome == 'failure'
         run: |
-          echo "::error::Scraper outcomes: gliwice=${{ steps.gliwice.outcome }} katowice=${{ steps.katowice.outcome }} tarnowskie-gory=${{ steps.tg.outcome }} zabrze=${{ steps.zabrze.outcome }}. Their pools keep the last good data."
+          echo "::error::Scraper outcomes: gliwice=${{ steps.gliwice.outcome }} neptun=${{ steps.neptun.outcome }} delfin=${{ steps.delfin.outcome }} katowice=${{ steps.katowice.outcome }} tarnowskie-gory=${{ steps.tg.outcome }} zabrze=${{ steps.zabrze.outcome }}. Their pools keep the last good data."
           exit 1
 
   deploy:

@@ -1,0 +1,426 @@
+{
+ "pool": "gliwice-delfin",
+ "generated_at": "2026-12-22T12:11:00+00:00",
+ "source": {
+  "url": "https://sport.gliwice.eu/delfin",
+  "type": "template"
+ },
+ "days": [
+  {
+   "date": "2026-12-22",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "08:00",
+     "to": "15:15",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "15:15",
+     "to": "15:30",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "15:30",
+     "to": "21:45",
+     "status": "open",
+     "busy": 2
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-23",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "07:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "07:00",
+     "to": "08:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "08:00",
+     "to": "14:00",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "14:00",
+     "to": "16:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "16:00",
+     "to": "17:00",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "20:00",
+     "to": "21:00",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "21:00",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-24",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Wigilia",
+   "status": "unknown",
+   "intervals": []
+  },
+  {
+   "date": "2026-12-25",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Boże Narodzenie (1. dzień)",
+   "status": "unknown",
+   "intervals": []
+  },
+  {
+   "date": "2026-12-26",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Boże Narodzenie (2. dzień)",
+   "status": "unknown",
+   "intervals": []
+  },
+  {
+   "date": "2026-12-27",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "closed"
+    },
+    {
+     "from": "08:00",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-28",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "09:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "09:00",
+     "to": "10:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "10:00",
+     "to": "15:15",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "15:15",
+     "to": "16:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "16:00",
+     "to": "20:15",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "20:15",
+     "to": "21:30",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "21:30",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-29",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "08:00",
+     "to": "15:15",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "15:15",
+     "to": "15:30",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "15:30",
+     "to": "21:45",
+     "status": "open",
+     "busy": 2
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-30",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "07:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "07:00",
+     "to": "08:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "08:00",
+     "to": "14:00",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "14:00",
+     "to": "16:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "16:00",
+     "to": "17:00",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "17:00",
+     "to": "20:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "20:00",
+     "to": "21:00",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "21:00",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-31",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "08:00",
+     "to": "14:00",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "14:00",
+     "to": "16:15",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "16:15",
+     "to": "21:30",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "21:30",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-01",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Nowy Rok",
+   "status": "unknown",
+   "intervals": []
+  },
+  {
+   "date": "2027-01-02",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "closed"
+    },
+    {
+     "from": "08:00",
+     "to": "09:30",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "09:30",
+     "to": "20:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "20:00",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-03",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "closed"
+    },
+    {
+     "from": "08:00",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-04",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "09:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "09:00",
+     "to": "10:00",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "10:00",
+     "to": "15:15",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "15:15",
+     "to": "16:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "16:00",
+     "to": "20:15",
+     "status": "open",
+     "busy": 1
+    },
+    {
+     "from": "20:15",
+     "to": "21:30",
+     "status": "open",
+     "busy": 2
+    },
+    {
+     "from": "21:30",
+     "to": "21:45",
+     "status": "open",
+     "busy": 0
+    }
+   ],
+   "status": "open"
+  }
+ ]
+}

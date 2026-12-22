@@ -134,6 +134,19 @@ footer { margin-top: 24px; }
 }
 #origin { margin: 6px 0 0; }
 
+/* "Baseny" fold-out with one checkbox per pool */
+.filter {
+  margin: 10px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+}
+.filter summary { padding: 8px 12px; cursor: pointer; font-size: 14px; }
+.pool-list { display: grid; gap: 2px; padding: 0 12px; }
+.pool-check { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; }
+.pool-check input { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
+.filter-actions { display: flex; gap: 16px; margin: 4px 12px 10px; }
+
 .notice {
   margin: 12px 0 0;
   padding: 8px 12px;
