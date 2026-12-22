@@ -1,0 +1,12 @@
+# Python environment and caches (recreate with: python3 -m venv .venv)
+.venv/
+__pycache__/
+*.pyc
+
+# Local tool settings (editor, Claude app preview config)
+.claude/
+.vscode/
+.idea/
+
+# macOS
+.DS_Store

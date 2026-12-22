@@ -1,0 +1,84 @@
+{
+ "about": "Pool info that rarely changes. Coordinates from OpenStreetMap (© OpenStreetMap contributors, ODbL), looked up 2026-12-22.",
+ "pools": [
+  {
+   "id": "gliwice-olimpijczyk",
+   "name": "Kryta Pływalnia Olimpijczyk",
+   "city": "Gliwice",
+   "address": "ul. Oriona 120",
+   "lat": 50.32801,
+   "lon": 18.64926,
+   "total_lanes": 10,
+   "lane_length_m": 50,
+   "notes": "On some days the 50 m pool is split into 2×25 m, giving up to 20 lanes of 25 m.",
+   "website": "https://sport.gliwice.eu/olimpijczyk",
+   "scraper": "scrapers/gliwice_olimpijczyk.py",
+   "data_file": "data/gliwice-olimpijczyk.json"
+  },
+  {
+   "id": "katowice-brynow",
+   "name": "Basen Brynów",
+   "city": "Katowice",
+   "address": "ul. Kościuszki 104",
+   "lat": 50.24266,
+   "lon": 19.00799,
+   "total_lanes": 6,
+   "lane_length_m": 25,
+   "website": "https://brynow.wodociagi.katowice.pl/rezerwacje-torow",
+   "scraper": "scrapers/katowice_wodociagi.py",
+   "data_file": "data/katowice-brynow.json"
+  },
+  {
+   "id": "katowice-burowiec",
+   "name": "Basen Burowiec",
+   "city": "Katowice",
+   "address": "ul. Konna 2",
+   "lat": 50.26991,
+   "lon": 19.07561,
+   "total_lanes": 6,
+   "lane_length_m": 25,
+   "website": "https://burowiec.wodociagi.katowice.pl/rezerwacje/rezerwacja-torow",
+   "scraper": "scrapers/katowice_wodociagi.py",
+   "data_file": "data/katowice-burowiec.json"
+  },
+  {
+   "id": "katowice-zadole",
+   "name": "Basen Zadole",
+   "city": "Katowice",
+   "address": "ul. Wczasowa 8a",
+   "lat": 50.21869,
+   "lon": 18.96528,
+   "total_lanes": 6,
+   "lane_length_m": 25,
+   "website": "https://zadole.wodociagi.katowice.pl/rezerwacje/rezerwacja-torow",
+   "scraper": "scrapers/katowice_wodociagi.py",
+   "data_file": "data/katowice-zadole.json"
+  },
+  {
+   "id": "tarnowskie-gory-park-wodny",
+   "name": "Park Wodny Tarnowskie Góry",
+   "city": "Tarnowskie Góry",
+   "address": "ul. Obwodnica 8",
+   "lat": 50.43851,
+   "lon": 18.83722,
+   "total_lanes": 6,
+   "lane_length_m": 25,
+   "website": "https://strefa-klienta.parkwodny.com.pl/grafik-dostepnosci-torow-na-basenie-sportowym",
+   "scraper": "scrapers/tarnowskie_gory.py",
+   "data_file": "data/tarnowskie-gory-park-wodny.json"
+  },
+  {
+   "id": "zabrze-kopernik",
+   "name": "Aquarius Kopernik",
+   "city": "Zabrze",
+   "address": "al. Korfantego 18",
+   "lat": 50.32417,
+   "lon": 18.77284,
+   "total_lanes": 6,
+   "lane_length_m": 25,
+   "website": "https://zkr.miastozabrze.pl/godziny-otwarcia-kopernik/",
+   "scraper": "scrapers/zabrze_kopernik.py",
+   "data_file": "data/zabrze-kopernik.json"
+  }
+ ]
+}

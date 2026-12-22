@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolne tory – baseny wokół Gliwic</title>
+  <meta name="description" content="Gdzie są wolne tory na basenach w Gliwicach i okolicy.">
+  <link rel="stylesheet" href="style.css">
+  <!-- PWA: name, icon and colours for "Add to home screen" -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#185fa5">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Wolne tory">
+</head>
+<body>
+  <header class="top">
+    <h1>Wolne tory</h1>
+    <p id="freshness" class="muted small"></p>
+  </header>
+
+  <p id="offline" class="notice small" role="status" hidden></p>
+
+  <main>
+    <div id="list-view">
+      <section class="when" aria-label="Kiedy chcesz pływać">
+        <div id="days" class="chips" role="group" aria-label="Dzień"></div>
+        <div class="time-row">
+          <label for="time" class="muted">Godzina</label>
+          <input id="time" type="range" min="360" max="1305" step="15" value="1080">
+          <output id="time-out" for="time">18:00</output>
+        </div>
+        <p class="legend small muted" aria-hidden="true">
+          <span class="dot good"></span>dużo wolnych
+          <span class="dot some"></span>mało
+          <span class="dot none"></span>brak
+          <span class="dot closed"></span>zamknięte
+        </p>
+        <div class="sort-row">
+          <div class="chips" role="group" aria-label="Sortowanie">
+            <button type="button" class="chip small-chip" data-sort="free" aria-pressed="true">Najwięcej wolnych</button>
+            <button type="button" class="chip small-chip" data-sort="distance" aria-pressed="false">Najbliżej</button>
+          </div>
+          <button type="button" id="locate" class="link-button">Użyj mojej lokalizacji</button>
+        </div>
+        <p id="origin" class="small muted" role="status">Odległości od centrum Gliwic.</p>
+      </section>
+
+      <p id="status" class="muted small" role="status">Ładowanie danych…</p>
+      <ul id="pools" class="pools"></ul>
+    </div>
+
+    <section id="detail" hidden></section>
+  </main>
+
+  <footer class="muted small">
+    Dane z oficjalnych stron basenów, aktualizowane automatycznie. Zawsze sprawdź stronę basenu przed wyjściem.
+    Współrzędne: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

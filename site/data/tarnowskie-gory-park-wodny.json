@@ -1,0 +1,678 @@
+{
+ "pool": "tarnowskie-gory-park-wodny",
+ "generated_at": "2026-12-22T11:38:59+00:00",
+ "source": {
+  "url": "https://strefa-klienta.parkwodny.com.pl/grafik-dostepnosci-torow-na-basenie-sportowym?date=",
+  "type": "dated"
+ },
+ "days": [
+  {
+   "date": "2026-12-22",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "12:45",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0,
+     "lanes": []
+    },
+    {
+     "from": "12:45",
+     "to": "15:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "15:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "16:00",
+     "to": "17:30",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "17:30",
+     "to": "19:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "19:00",
+     "to": "20:30",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "20:30",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-23",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "07:15",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "07:15",
+     "to": "15:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "15:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      1,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "16:00",
+     "to": "19:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      1,
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "19:00",
+     "to": "20:30",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "20:30",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-24",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Wigilia",
+   "status": "unknown",
+   "intervals": []
+  },
+  {
+   "date": "2026-12-25",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Boże Narodzenie (1. dzień)",
+   "status": "unknown",
+   "intervals": []
+  },
+  {
+   "date": "2026-12-26",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Boże Narodzenie (2. dzień)",
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "10:00",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0,
+     "lanes": []
+    },
+    {
+     "from": "10:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-27",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-28",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "08:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "16:00",
+     "to": "18:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "18:00",
+     "to": "20:30",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "20:30",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-29",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "08:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "16:00",
+     "to": "18:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-30",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "08:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "16:00",
+     "to": "18:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "18:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-31",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-01",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Nowy Rok",
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "12:00",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0,
+     "lanes": []
+    },
+    {
+     "from": "12:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-02",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "08:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-03",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-04",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "07:15",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "07:15",
+     "to": "11:15",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "11:15",
+     "to": "12:45",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5,
+     "lanes": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "12:45",
+     "to": "15:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "15:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "16:00",
+     "to": "20:30",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "20:30",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  }
+ ]
+}
