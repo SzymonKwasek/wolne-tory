@@ -1,43 +1,11 @@
 {
  "pool": "gliwice-delfin",
- "generated_at": "2026-12-22T12:16:22+00:00",
+ "generated_at": "2026-12-23T04:33:17+00:00",
  "source": {
   "url": "https://sport.gliwice.eu/delfin",
   "type": "template"
  },
  "days": [
-  {
-   "date": "2026-12-22",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "06:00",
-     "to": "08:00",
-     "status": "open",
-     "busy": 0
-    },
-    {
-     "from": "08:00",
-     "to": "15:15",
-     "status": "open",
-     "free_min": 0,
-     "free_max": 0
-    },
-    {
-     "from": "15:15",
-     "to": "15:30",
-     "status": "open",
-     "busy": 0
-    },
-    {
-     "from": "15:30",
-     "to": "21:45",
-     "status": "open",
-     "busy": 2
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-23",
    "flags": [],
@@ -418,6 +386,38 @@
      "to": "21:45",
      "status": "open",
      "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-05",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "08:00",
+     "to": "15:15",
+     "status": "open",
+     "free_min": 0,
+     "free_max": 0
+    },
+    {
+     "from": "15:15",
+     "to": "15:30",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "15:30",
+     "to": "21:45",
+     "status": "open",
+     "busy": 2
     }
    ],
    "status": "open"
