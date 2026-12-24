@@ -1,25 +1,11 @@
 {
  "pool": "gliwice-neptun",
- "generated_at": "2026-12-23T11:36:15+00:00",
+ "generated_at": "2026-12-24T04:33:18+00:00",
  "source": {
   "url": "https://sport.gliwice.eu/neptun",
   "type": "dated"
  },
  "days": [
-  {
-   "date": "2026-12-23",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "07:00",
-     "to": "21:45",
-     "status": "open",
-     "free_min": 5,
-     "free_max": 5
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-24",
    "flags": [
@@ -67,6 +53,113 @@
   },
   {
    "date": "2026-12-27",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "08:00",
+     "status": "closed"
+    },
+    {
+     "from": "08:00",
+     "to": "21:45",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-28",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "21:45",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-29",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "21:45",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-30",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "21:45",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2026-12-31",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "21:45",
+     "status": "closed"
+    }
+   ],
+   "status": "closed"
+  },
+  {
+   "date": "2027-01-01",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Nowy Rok",
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "21:45",
+     "status": "closed"
+    }
+   ],
+   "status": "closed"
+  },
+  {
+   "date": "2027-01-02",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "07:00",
+     "to": "08:00",
+     "status": "closed"
+    },
+    {
+     "from": "08:00",
+     "to": "21:45",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-03",
    "flags": [],
    "intervals": [
     {

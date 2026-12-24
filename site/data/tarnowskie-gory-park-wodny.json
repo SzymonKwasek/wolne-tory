@@ -1,96 +1,11 @@
 {
  "pool": "tarnowskie-gory-park-wodny",
- "generated_at": "2026-12-23T04:33:45+00:00",
+ "generated_at": "2026-12-24T04:33:47+00:00",
  "source": {
   "url": "https://strefa-klienta.parkwodny.com.pl/grafik-dostepnosci-torow-na-basenie-sportowym?date=",
   "type": "dated"
  },
  "days": [
-  {
-   "date": "2026-12-23",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "06:00",
-     "to": "07:15",
-     "status": "open",
-     "free_min": 2,
-     "free_max": 2,
-     "lanes": [
-      5,
-      6
-     ]
-    },
-    {
-     "from": "07:15",
-     "to": "15:00",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6,
-     "lanes": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "from": "15:00",
-     "to": "16:00",
-     "status": "open",
-     "free_min": 4,
-     "free_max": 4,
-     "lanes": [
-      1,
-      4,
-      5,
-      6
-     ]
-    },
-    {
-     "from": "16:00",
-     "to": "19:00",
-     "status": "open",
-     "free_min": 4,
-     "free_max": 4,
-     "lanes": [
-      1,
-      2,
-      5,
-      6
-     ]
-    },
-    {
-     "from": "19:00",
-     "to": "20:30",
-     "status": "open",
-     "free_min": 2,
-     "free_max": 2,
-     "lanes": [
-      5,
-      6
-     ]
-    },
-    {
-     "from": "20:30",
-     "to": "22:00",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6,
-     "lanes": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-24",
    "flags": [
@@ -685,6 +600,42 @@
     },
     {
      "from": "20:30",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-06",
+   "flags": [
+    "public_holiday"
+   ],
+   "holiday": "Trzech Króli",
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "07:15",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "07:15",
      "to": "22:00",
      "status": "open",
      "free_min": 6,
