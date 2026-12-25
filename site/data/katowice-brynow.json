@@ -1,20 +1,11 @@
 {
  "pool": "katowice-brynow",
- "generated_at": "2026-12-24T11:36:16+00:00",
+ "generated_at": "2026-12-25T04:33:44+00:00",
  "source": {
   "url": "https://brynow.wodociagi.katowice.pl/rezerwacje-torow",
   "type": "template"
  },
  "days": [
-  {
-   "date": "2026-12-24",
-   "flags": [
-    "public_holiday"
-   ],
-   "holiday": "Wigilia",
-   "status": "unknown",
-   "intervals": []
-  },
   {
    "date": "2026-12-25",
    "flags": [
@@ -428,6 +419,48 @@
    "holiday": "Trzech Króli",
    "status": "unknown",
    "intervals": []
+  },
+  {
+   "date": "2027-01-07",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4
+    },
+    {
+     "from": "08:00",
+     "to": "15:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 5
+    },
+    {
+     "from": "15:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4
+    },
+    {
+     "from": "16:00",
+     "to": "21:00",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    },
+    {
+     "from": "21:00",
+     "to": "21:30",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    }
+   ],
+   "status": "open"
   }
  ]
 }
