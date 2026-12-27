@@ -1,20 +1,11 @@
 {
  "pool": "katowice-zadole",
- "generated_at": "2026-12-26T04:33:37+00:00",
+ "generated_at": "2026-12-27T04:33:33+00:00",
  "source": {
   "url": "https://zadole.wodociagi.katowice.pl/rezerwacje/rezerwacja-torow",
   "type": "template"
  },
  "days": [
-  {
-   "date": "2026-12-26",
-   "flags": [
-    "public_holiday"
-   ],
-   "holiday": "Boże Narodzenie (2. dzień)",
-   "status": "unknown",
-   "intervals": []
-  },
   {
    "date": "2026-12-27",
    "flags": [],
@@ -634,6 +625,34 @@
     },
     {
      "from": "18:00",
+     "to": "21:00",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    },
+    {
+     "from": "21:00",
+     "to": "21:30",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-09",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    },
+    {
+     "from": "08:00",
      "to": "21:00",
      "status": "open",
      "free_min": 5,

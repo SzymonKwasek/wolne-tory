@@ -1,44 +1,11 @@
 {
  "pool": "tarnowskie-gory-park-wodny",
- "generated_at": "2026-12-26T11:36:23+00:00",
+ "generated_at": "2026-12-27T04:34:00+00:00",
  "source": {
   "url": "https://strefa-klienta.parkwodny.com.pl/grafik-dostepnosci-torow-na-basenie-sportowym?date=",
   "type": "dated"
  },
  "days": [
-  {
-   "date": "2026-12-26",
-   "flags": [
-    "public_holiday"
-   ],
-   "holiday": "Boże Narodzenie (2. dzień)",
-   "intervals": [
-    {
-     "from": "06:00",
-     "to": "12:45",
-     "status": "open",
-     "free_min": 0,
-     "free_max": 0,
-     "lanes": []
-    },
-    {
-     "from": "12:45",
-     "to": "22:00",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6,
-     "lanes": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-     ]
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-27",
    "flags": [],
@@ -942,6 +909,67 @@
     },
     {
      "from": "20:30",
+     "to": "22:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-09",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 2,
+     "free_max": 2,
+     "lanes": [
+      5,
+      6
+     ]
+    },
+    {
+     "from": "08:00",
+     "to": "08:45",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6,
+     "lanes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "08:45",
+     "to": "11:45",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 4,
+     "lanes": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "from": "11:45",
      "to": "22:00",
      "status": "open",
      "free_min": 6,
