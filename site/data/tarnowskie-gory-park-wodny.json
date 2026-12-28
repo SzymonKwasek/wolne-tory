@@ -1,6 +1,6 @@
 {
  "pool": "tarnowskie-gory-park-wodny",
- "generated_at": "2026-12-28T04:37:22+00:00",
+ "generated_at": "2026-12-28T11:36:43+00:00",
  "source": {
   "url": "https://strefa-klienta.parkwodny.com.pl/grafik-dostepnosci-torow-na-basenie-sportowym?date=",
   "type": "dated"
@@ -12,19 +12,14 @@
    "intervals": [
     {
      "from": "06:00",
-     "to": "08:00",
+     "to": "12:45",
      "status": "open",
-     "free_min": 4,
-     "free_max": 4,
-     "lanes": [
-      3,
-      4,
-      5,
-      6
-     ]
+     "free_min": 0,
+     "free_max": 0,
+     "lanes": []
     },
     {
-     "from": "08:00",
+     "from": "12:45",
      "to": "16:00",
      "status": "open",
      "free_min": 6,
