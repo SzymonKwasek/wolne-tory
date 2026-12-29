@@ -1,74 +1,11 @@
 {
  "pool": "katowice-burowiec",
- "generated_at": "2026-12-28T11:36:16+00:00",
+ "generated_at": "2026-12-29T04:43:46+00:00",
  "source": {
   "url": "https://burowiec.wodociagi.katowice.pl/rezerwacje/rezerwacja-torow",
   "type": "template"
  },
  "days": [
-  {
-   "date": "2026-12-28",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "06:00",
-     "to": "07:00",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6
-    },
-    {
-     "from": "07:00",
-     "to": "08:00",
-     "status": "open",
-     "free_min": 5,
-     "free_max": 5
-    },
-    {
-     "from": "08:00",
-     "to": "12:00",
-     "status": "open",
-     "free_min": 4,
-     "free_max": 5
-    },
-    {
-     "from": "12:00",
-     "to": "14:00",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6
-    },
-    {
-     "from": "14:00",
-     "to": "15:00",
-     "status": "open",
-     "free_min": 5,
-     "free_max": 5
-    },
-    {
-     "from": "15:00",
-     "to": "16:00",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6
-    },
-    {
-     "from": "16:00",
-     "to": "21:00",
-     "status": "open",
-     "free_min": 5,
-     "free_max": 5
-    },
-    {
-     "from": "21:00",
-     "to": "21:30",
-     "status": "open",
-     "free_min": 6,
-     "free_max": 6
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-29",
    "flags": [],
@@ -604,6 +541,69 @@
     },
     {
      "from": "20:00",
+     "to": "21:00",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    },
+    {
+     "from": "21:00",
+     "to": "21:30",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-11",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "07:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    },
+    {
+     "from": "07:00",
+     "to": "08:00",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    },
+    {
+     "from": "08:00",
+     "to": "12:00",
+     "status": "open",
+     "free_min": 4,
+     "free_max": 5
+    },
+    {
+     "from": "12:00",
+     "to": "14:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    },
+    {
+     "from": "14:00",
+     "to": "15:00",
+     "status": "open",
+     "free_min": 5,
+     "free_max": 5
+    },
+    {
+     "from": "15:00",
+     "to": "16:00",
+     "status": "open",
+     "free_min": 6,
+     "free_max": 6
+    },
+    {
+     "from": "16:00",
      "to": "21:00",
      "status": "open",
      "free_min": 5,

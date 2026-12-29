@@ -1,25 +1,11 @@
 {
  "pool": "gliwice-neptun",
- "generated_at": "2026-12-28T11:36:09+00:00",
+ "generated_at": "2026-12-29T04:43:40+00:00",
  "source": {
   "url": "https://sport.gliwice.eu/neptun",
   "type": "dated"
  },
  "days": [
-  {
-   "date": "2026-12-28",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "07:00",
-     "to": "21:45",
-     "status": "open",
-     "free_min": 5,
-     "free_max": 5
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-29",
    "flags": [],
