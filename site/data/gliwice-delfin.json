@@ -1,30 +1,11 @@
 {
  "pool": "gliwice-delfin",
- "generated_at": "2026-12-29T11:36:06+00:00",
+ "generated_at": "2026-12-30T04:33:41+00:00",
  "source": {
   "url": "https://sport.gliwice.eu/delfin",
   "type": "template"
  },
  "days": [
-  {
-   "date": "2026-12-29",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "06:00",
-     "to": "19:45",
-     "status": "open",
-     "busy": 0
-    },
-    {
-     "from": "19:45",
-     "to": "21:45",
-     "status": "open",
-     "busy": 1
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-30",
    "flags": [],
@@ -259,6 +240,25 @@
      "to": "21:45",
      "status": "open",
      "busy": 0
+    }
+   ],
+   "status": "open"
+  },
+  {
+   "date": "2027-01-12",
+   "flags": [],
+   "intervals": [
+    {
+     "from": "06:00",
+     "to": "19:45",
+     "status": "open",
+     "busy": 0
+    },
+    {
+     "from": "19:45",
+     "to": "21:45",
+     "status": "open",
+     "busy": 1
     }
    ],
    "status": "open"
