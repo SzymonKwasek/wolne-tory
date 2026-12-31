@@ -1,26 +1,11 @@
 {
  "pool": "gliwice-olimpijczyk",
- "generated_at": "2026-12-30T11:35:58+00:00",
+ "generated_at": "2026-12-31T04:33:21+00:00",
  "source": {
   "url": "https://sport.gliwice.eu/olimpijczyk",
   "type": "dated"
  },
  "days": [
-  {
-   "date": "2026-12-30",
-   "flags": [],
-   "intervals": [
-    {
-     "from": "06:00",
-     "to": "21:45",
-     "status": "open",
-     "free_min": 10,
-     "free_max": 10,
-     "length_m": 50
-    }
-   ],
-   "status": "open"
-  },
   {
    "date": "2026-12-31",
    "flags": [],
